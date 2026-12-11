@@ -1,21 +1,62 @@
 // use prisma-8
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Organization {
+  id           String   @id @onCreate(cuid(2))
+  name         String
+  email        String   @unique
+  phone        String
+  passwordHash String
+  logoUrl      String?
+  description  String?
+  createdAt    DateTime @default(now())
+  events       Event[]
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Event {
+  id               String           @id @onCreate(cuid(2))
+  orgId            String
+  organization     Organization     @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  slug             String           @unique
+  title            String
+  description      String
+  category         String
+  date             String
+  startTime        String
+  endTime          String
+  mode             String           @default("offline")
+  venue            String
+  organizerDetails String
+  contactInfo      String
+  bannerUrl        String?
+  logoUrl          String?
+  status           String           @default("draft")
+  maxRegistrations Int              @default(100)
+  regStart         DateTime?
+  regEnd           DateTime?
+  pageConfig       String           @default("{}")
+  formFields       String           @default("[]")
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @onCreate(now()) @onUpdate(now())
+  ticketCategories TicketCategory[]
+  registrations    Registration[]
+}
+
+model TicketCategory {
+  id            String         @id @onCreate(cuid(2))
+  eventId       String
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name          String
+  capacity      Int
+  registrations Registration[]
+}
+
+model Registration {
+  id               String         @id @onCreate(cuid(2))
+  regCode          String         @unique
+  eventId          String
+  event            Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketCategoryId String
+  ticketCategory   TicketCategory @relation(fields: [ticketCategoryId], references: [id])
+  answers          String
+  createdAt        DateTime       @default(now())
 }
