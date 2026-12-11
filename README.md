@@ -2,7 +2,7 @@
 
 A production-deployed, full-stack event management web application built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS**, **Prisma 8 ORM**, and **SQLite**. Organizers can create, publish, and manage events through an authenticated dashboard, while attendees can browse public event pages and register with real-time capacity enforcement and instant confirmation codes.
 
-**Live Demo:** [https://event-platform-production-ee5e74eb.up.railway.app](https://event-platform-production-ee5e74eb.up.railway.app)  
+**Live Demo:** [https://event-platform-production-ee5e74eb.up.railway.app](https://event-platform-production-cc573254.up.railway.app/)  
 **Source Code:** [https://github.com/prateekkumarsingh4105/event-platform](https://github.com/prateekkumarsingh4105/event-platform)
 
 ---
