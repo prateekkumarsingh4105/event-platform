@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const org = await (db as any).Organization.first({ email });
+    const org = await (db as any).orm.Organization.where({ email }).first();
     if (!org) {
       return NextResponse.json(
         { error: 'Invalid email or password.' },
